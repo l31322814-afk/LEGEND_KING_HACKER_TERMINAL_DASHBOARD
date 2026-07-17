@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LEGEND KING HACKER | Terminal Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #050505;
+            color: #00ff33;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .terminal {
+            width: 100%;
+            max-width: 650px;
+            background-color: #000000;
+            border: 2px solid #00ff33;
+            box-shadow: 0 0 25px rgba(0, 255, 51, 0.25);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .terminal-header {
+            background-color: #111111;
+            padding: 12px;
+            border-bottom: 2px solid #00ff33;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .btn-red { background-color: #ff5f56; }
+        .btn-yellow { background-color: #ffbd2e; }
+        .btn-green { background-color: #27c93f; }
+        
+        .terminal-body {
+            padding: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px #00ff33;
+        }
+        .line {
+            margin-bottom: 14px;
+            display: flex;
+            border-bottom: 1px dashed rgba(0, 255, 51, 0.15);
+            padding-bottom: 6px;
+        }
+        .label {
+            color: #888888;
+            width: 150px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        .value {
+            color: #00ff33;
+            word-break: break-all;
+        }
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+        
+        /* WhatsApp Channel Button */
+        .channel-btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .channel-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: #00ff33;
+            border: 2px solid #00ff33;
+            padding: 10px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 51, 0.1);
+            transition: all 0.3s ease;
+        }
+        .channel-btn:hover {
+            background-color: #00ff33;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 255, 51, 0.6);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #666666;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="terminal-header">
+        <div class="buttons">
+            <div class="btn btn-red"></div>
+            <div class="btn btn-yellow"></div>
+            <div class="btn btn-green"></div>
+        </div>
+        <div>MOBILE_DIAGNOSTICS_SYSTEM</div>
+    </div>
+    
+    <div class="terminal-body">
+        <!-- Main Brand Name -->
+        <div class="title">THE LEGEND KING HACKER</div>
+        
+        <p style="color: #ffffff; margin-bottom: 18px; font-weight: bold;">[+] Initializing Secure Device Scan...</p>
+        
+        <!-- Live Data Lines -->
+        <div class="line">
+            <div class="label">> IP Address:</div>
+            <div class="value" id="ip">Connecting to API...</div>
+        </div>
+        <div class="line">
+            <div class="label">> Network/ISP:</div>
+            <div class="value" id="isp">Analyzing Network...</div>
+        </div>
+        <div class="line">
+            <div class="label">> Location:</div>
+            <div class="value" id="location">Tracking Node...</div>
+        </div>
+        <div class="line">
+            <div class="label">> OS System:</div>
+            <div class="value" id="os">Detecting OS...</div>
+        </div>
+        <div class="line">
+            <div class="label">> User Agent:</div>
+            <div class="value" id="browser">Detecting Browser...</div>
+        </div>
+        <div class="line">
+            <div class="label">> Resolution:</div>
+            <div class="value" id="screen">Calculating Pixels...</div>
+        </div>
+        
+        <p style="color: #ffffff; margin-top: 18px;">[+] Diagnostics Completed Successfully<span class="blink">_</span></p>
+        
+        <!-- WhatsApp Channel Redirect Button -->
+        <div class="channel-btn-container">
+            <a href="https://whatsapp.com/channel/0029VbCXi879sBIDA6IIEH1Y" target="_blank" class="channel-btn">
+                [ Join WhatsApp Channel ]
+            </a>
+        </div>
+        
+        <div class="footer">
+            DEVELOPED BY THE LEGEND KING HACKER &copy; 2026
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Core Device Info Detection
+    function performDeviceScan() {
+        const ua = navigator.userAgent;
+        let os = "Unknown Operating System";
+        let browser = "Unknown Browser";
+
+        // Precise OS Detection
+        if (ua.indexOf("Windows") !== -1) os = "Windows OS";
+        else if (ua.indexOf("Macintosh") !== -1) os = "macOS";
+        else if (ua.indexOf("Linux") !== -1 && ua.indexOf("Android") === -1) os = "Linux Core";
+        else if (ua.indexOf("Android") !== -1) os = "Android OS System";
+        else if (ua.indexOf("iPhone") !== -1 || ua.indexOf("iPad") !== -1) os = "iOS Apple";
+
+        // Accurate Browser Detection
+        if (ua.indexOf("Chrome") !== -1 && ua.indexOf("Edg") === -1) browser = "Google Chrome";
+        else if (ua.indexOf("Safari") !== -1 && ua.indexOf("Chrome") === -1) browser = "Apple Safari";
+        else if (ua.indexOf("Firefox") !== -1) browser = "Mozilla Firefox";
+        else if (ua.indexOf("Edg") !== -1) browser = "Microsoft Edge";
+        else {
+            browser = navigator.appName || "Standard Web Browser";
+        }
+
+        // Updating DOM elements
+        document.getElementById('os').innerText = os;
+        document.getElementById('browser').innerText = browser;
+        document.getElementById('screen').innerText = `${window.screen.width} x ${window.screen.height} Pixels`;
+    }
+
+    // 2. Network & Public IP Fetching (Bina Error Handler)
+    async function fetchNetworkDiagnostics() {
+        try {
+            const response = await fetch('https://ipapi.co/json/');
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('ip').innerText = data.ip || "Secure / Hidden";
+                document.getElementById('isp').innerText = data.org || "Unknown ISP";
+                
+                if (data.city && data.country_name) {
+                    document.getElementById('location').innerText = `${data.city}, ${data.country_name}`;
+                } else {
+                    document.getElementById('location').innerText = "Location Masked";
+                }
+            } else {
+                triggerBackupDisplay();
+            }
+        } catch (err) {
+            triggerBackupDisplay();
+        }
+    }
+
+    function triggerBackupDisplay() {
+        document.getElementById('ip').innerText = "127.0.0.1 (Local Host)";
+        document.getElementById('isp').innerText = "Network Protected / VPN";
+        document.getElementById('location').innerText = "Unknown / Encrypted";
+    }
+
+    // Initialize scripts seamlessly
+    window.onload = function() {
+        performDeviceScan();
+        fetchNetworkDiagnostics();
+    };
+</script>
+
+</body>
+</html>
